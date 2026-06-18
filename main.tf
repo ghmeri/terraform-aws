@@ -29,8 +29,10 @@ resource "aws_instance" "vm" {
   ami           = data.aws_ami.ubuntu.id
   instance_type = var.instance_type
 
-  tags = {
-    Name = local.name_prefix
-    Environment = var.environment
-  }
+  tags =  local.common_tags
+}
+data "aws_caller_identity" "current" {}
+data "aws_region" "current" {}
+data "aws_vpc" "default" {
+  default = true
 }
